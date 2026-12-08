@@ -24,6 +24,9 @@ def main() -> int:
     if not HOOK.strip():
         print("hook is only whitespace", file=sys.stderr)
         return 1
+    if "make.fun" not in HOOK:
+        print("hook does not name make.fun", file=sys.stderr)
+        return 1
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(HOOK + "\n")
